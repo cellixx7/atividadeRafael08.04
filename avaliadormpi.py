@@ -101,7 +101,7 @@ def main():
 
     arquivo = "nlp_features_train.csv"
     coluna = "question1"
-    limite = 20000
+    limite = 5000
     top_k = 20
 
     if rank == 0:
@@ -136,14 +136,14 @@ def main():
     inicio_i, fim_i = calcular_faixa_i(n, rank, size)
 
     print(
-        f"[Processo {rank}] responsável pelos índices i de "
-        f"{inicio_i} até {fim_i - 1}"
+        f"[Processo {rank}] responsavel pelos indices i de "
+        f"{inicio_i} ate {fim_i - 1}"
     )
 
     resultados_locais = processar_pares_localmente(perguntas, inicio_i, fim_i)
 
     qtd_local = len(resultados_locais)
-    print(f"[Processo {rank}] comparações realizadas: {qtd_local}")
+    print(f"[Processo {rank}] comparacoes realizadas: {qtd_local}")
 
     todos_resultados = comm.gather(resultados_locais, root=0)
 
